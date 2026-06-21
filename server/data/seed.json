@@ -1,0 +1,31 @@
+{
+  "accounts": [
+    {
+      "accountId": 1,
+      "username": "ColdCathode",
+      "displayName": "Cold Cathode",
+      "createdAt": "2026-06-01T00:00:00.000Z",
+      "platform": "Steam"
+    }
+  ],
+  "rooms": [
+    {
+      "roomId": 1,
+      "name": "RecRoomOriginal",
+      "description": "The lobby. Local preservation server.",
+      "creatorAccountId": 1,
+      "maxPlayers": 40,
+      "isDorm": false,
+      "subRooms": [{ "subRoomId": 1, "name": "Default" }]
+    },
+    {
+      "roomId": 2,
+      "name": "Dorm",
+      "description": "Your personal dorm room.",
+      "creatorAccountId": 1,
+      "maxPlayers": 10,
+      "isDorm": true,
+      "subRooms": [{ "subRoomId": 1, "name": "Default" }]
+    }
+  ]
+}

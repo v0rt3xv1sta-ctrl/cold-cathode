@@ -1,0 +1,22 @@
+# Generated TLS material — never commit private keys
+certs/
+
+# Captured client traffic (can be large; share findings deliberately, not in bulk)
+captures/
+
+# Mutable server state (seeded from server/data/seed.json on first run)
+server/data/state.json
+
+# Downloaded game build (your own Steam-licensed copy; do not redistribute)
+game-build/
+
+# DLL build artifacts
+redirect/dll/build/
+*.obj
+*.exp
+*.lib
+*.pdb
+
+# Tooling
+tools/DepotDownloader.exe
+node_modules/

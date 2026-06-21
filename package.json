@@ -1,0 +1,13 @@
+{
+  "name": "cold-cathode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Rec Room preservation server + client redirect (post-shutdown, June 2026).",
+  "scripts": {
+    "start": "node server/index.js",
+    "gen-cert": "bash tools/gen-cert.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

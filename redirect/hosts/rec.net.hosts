@@ -1,0 +1,28 @@
+# Cold Cathode — Rec Room preservation redirect
+# Appended to C:\Windows\System32\drivers\etc\hosts by apply-hosts.ps1.
+# Sends every known rec.net subdomain to the local server. Change 127.0.0.1 to
+# the server's LAN IP if the game runs on a different machine.
+# Hosts files do not support wildcards, so every subdomain is listed explicitly.
+
+# >>> COLD CATHODE START >>>
+127.0.0.1 rec.net
+127.0.0.1 auth.rec.net
+127.0.0.1 accounts.rec.net
+127.0.0.1 api.rec.net
+127.0.0.1 apim.rec.net
+127.0.0.1 rooms.rec.net
+127.0.0.1 match.rec.net
+127.0.0.1 discovery.rec.net
+127.0.0.1 chat.rec.net
+127.0.0.1 lists.rec.net
+127.0.0.1 clubs.rec.net
+127.0.0.1 econ.rec.net
+127.0.0.1 commerce.rec.net
+127.0.0.1 leaderboard.rec.net
+127.0.0.1 notify.rec.net
+127.0.0.1 datacollection.rec.net
+127.0.0.1 cdn.rec.net
+127.0.0.1 img.rec.net
+127.0.0.1 strings-cdn.rec.net
+127.0.0.1 studiocdn.rec.net
+# <<< COLD CATHODE END <<<
