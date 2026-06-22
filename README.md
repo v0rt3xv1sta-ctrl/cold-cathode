@@ -88,6 +88,37 @@ PORT_HTTP=8080 PORT_HTTPS=8443 node server/index.js
 5. Repeat. `CAPTURE_PERMISSIVE=0` makes misses return 404 instead of `{}` if you
    need to see hard failures.
 
+## Troubleshooting: "error code SUMMER"
+
+In Rec Room, **SUMMER means the client couldn't reach the rec.net backend** — so
+it's the pass/fail indicator for this whole connection layer. Diagnose it in two
+steps:
+
+**First, from the game machine, run the connectivity test before launching:**
+
+```powershell
+tools\test-connection.ps1                      # local server
+tools\test-connection.ps1 -ExpectedIp <serverIP>   # hosted server
+```
+
+It checks every subdomain and tells you exactly where the chain breaks:
+
+| Result | Meaning | Fix |
+| --- | --- | --- |
+| `UNREACHABLE` | redirect not applied, server down, or port blocked | apply the redirect; start the server; open 80/443 |
+| wrong IP | redirect points somewhere other than your server | fix `redirect.ini` / `-Ip` |
+| `UNTRUSTED` | server reachable but cert not trusted | import `certs/rec.net.crt` into Trusted Root |
+| `OK` | connection layer is fine | the problem is in the **responses** → |
+
+**If the test is all-OK but the game still SUMMERs**, the client connected but
+didn't accept a response. Use the capture log as the oracle:
+
+- **No lines in `captures/requests.jsonl`** → the client still isn't reaching us
+  (often TLS pinning on that build, or a subdomain not in the redirect list).
+- **Requests appear, then SUMMER** → look at the *last* request before it gave
+  up; that endpoint's response is what the client rejected. Implement it in
+  `server/routes/index.js`.
+
 ## Layout
 
 ```
